@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinner Church Band</title>
+<meta name="description" content="The Dinner Church Band leads worship at Dinner Church, a Saturday potluck gathering of Yeolin Church's English ministry in Orinda, California.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1f2fe0;--ridge:#3a4cff;--deep:#1622b0;--fire:#ff6a1f;--orange:#ff7a1a;--magenta:#c42bd6;--ink:#0c0f2e;--muted:#4b5070;--paper:#fff;--line:#d9dbe8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(max-width:899px){html{scroll-padding-top:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.blue{background:var(--blue);color:#fff}
+.scroll{overflow-x:auto}
+
+/* nav */
+nav{background:var(--blue);color:#fff;border-bottom:1px solid var(--deep)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:10px}
+nav b{flex:none;font:800 19px/1 "Inter Tight",Inter,sans-serif;white-space:nowrap;margin-inline-end:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{text-decoration:none;padding:12px;border-radius:6px;font-weight:600;font-size:15px}
+.links a:hover{background:var(--deep)}
+@media(max-width:600px){nav b{font-size:17px;padding-top:6px}.links{margin-inline-start:-7px;gap:0}.links a{padding:12px 7px}}
+a:focus-visible,button:focus-visible,.track:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.blue :focus-visible,nav :focus-visible{outline-color:#fff}
+.links a:focus-visible{outline-offset:-3px}
+
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:clamp(17px,1.6vw,20px);margin-top:20px;color:#e6e8ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.cta a:first-child{background:var(--fire);color:var(--ink)}
+.cta a:last-child{border:2px solid #fff}
+.hero figure{margin:0}
+.hero img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 24px 60px -20px #050a5a}
+figcaption{font-size:14px;margin-top:10px;color:var(--muted)}
+.hero figcaption{color:#cfd3ff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+
+/* evening */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.intro p{font-size:17px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+ol{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+ol li{position:relative;border-top:3px solid var(--ink);padding-top:22px}
+ol li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--fire);border:3px solid var(--paper)}
+ol p{color:var(--muted);margin-top:6px;font-size:15px}
+.note{font-size:14px;color:var(--muted);margin-top:22px}
+@media(max-width:900px){ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:480px){ol{grid-template-columns:1fr}}
+
+/* songs */
+.songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:760px){.songs{grid-template-columns:1fr}}
+.slide{position:relative;overflow:hidden;border-radius:10px;padding:28px 28px 120px;min-height:340px;display:flex;flex-direction:column;gap:10px}
+.slide small{font-size:14px;font-weight:600;opacity:.85}
+.slide h3{font-size:clamp(30px,3.4vw,42px);font-weight:800;position:relative}
+.slide p{position:relative;font-size:16px}
+.slide .by{font-weight:600}
+.s1{background:var(--blue);color:#fff}
+.s1 svg{position:absolute;left:0;bottom:0;width:100%;height:110px}
+.s2{background:var(--orange);color:var(--ink)}
+.s2 i{position:absolute;right:-60px;bottom:-180px;width:300px;height:300px;border-radius:46% 54% 40% 60%;background:var(--magenta)}
+.s2 i+i{right:150px;bottom:-160px;width:220px;height:220px;background:#ff9a4a;border-radius:50%}
+
+/* band */
+.members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:640px){.members{grid-template-columns:1fr}}
+.members figure{margin:0;background:var(--deep);border-radius:10px;overflow:hidden}
+.members img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.members figcaption{color:#fff;margin:0;padding:16px 18px 20px}
+.members figcaption span{display:block;color:#cfd3ff;font-size:15px;margin-top:4px}
+.members figcaption a{display:inline-block;margin-top:8px;font-size:15px;font-weight:600;text-decoration-color:var(--fire);text-decoration-thickness:2px;text-underline-offset:3px}
+.blue .intro p{color:#e6e8ff}
+
+/* photos */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.head div{display:flex;gap:10px}
+button{font:600 15px Inter,sans-serif;min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;padding:0 18px}
+button:hover{background:var(--ink);color:#fff}
+button[aria-disabled=true]{opacity:.35;cursor:default;background:var(--paper);color:var(--ink)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px;scrollbar-width:thin}
+.track figure{flex:0 0 min(86%,600px);margin:0;scroll-snap-align:start}
+.track img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--line)}
+
+/* album */
+.album{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.album>div>p{font-size:17px;margin-top:16px}
+.album em{font-style:italic}
+.label{font-size:14px;font-weight:600;color:var(--muted);margin-top:28px}
+.tracks{list-style:none;padding:0;margin:8px 0 0;display:block}
+.tracks li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.tracks li::before{display:none}
+.tracks b{font-weight:600}
+.tracks span{color:var(--muted);font-size:15px}
+.album .cta a:first-child{background:var(--ink);color:#fff}
+.album .cta a:last-child{border-color:var(--ink)}
+.prices{background:var(--orange);border-radius:10px;padding:28px;display:grid;gap:20px}
+.prices div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.prices strong{font:800 clamp(48px,6vw,72px)/1 "Inter Tight",Inter,sans-serif}
+.prices span{font-weight:600;font-size:18px}
+.prices p{border-top:2px solid var(--ink);padding-top:16px;font-size:16px}
+@media(max-width:760px){.album{grid-template-columns:1fr}}
+
+/* visit */
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:36px 0 0}
+dt{font:700 20px/1.2 "Inter Tight",Inter,sans-serif}
+dd{margin:6px 0 0;color:#e6e8ff;max-width:46ch}
+dd a{color:#fff;text-decoration-color:var(--fire);text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:640px){dl{grid-template-columns:1fr}}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;margin-top:clamp(40px,6vw,72px);padding-top:24px;border-top:1px solid #5663f0}
+.foot p{color:#cfd3ff;font-size:15px}
+.foot b{font:800 22px/1 "Inter Tight",Inter,sans-serif}
+</style>
+</head>
+<body>
+
+<nav class="band" aria-label="Sections" style="padding-block:0">
+  <div class="wrap">
+    <b>Dinner Church Band</b>
+    <div class="links">
+      <a href="#about">About</a><a href="#songs">Songs</a><a href="#band">Band</a><a href="#album">Album</a><a href="#photos">Photos</a><a href="#visit">Visit</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band blue" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Dinner Church Band</h1>
+      <p>The worship team of Dinner Church at Yeolin Church in Orinda: acoustic guitar, cajón and voices beside the patio fire, with the lyrics on the screen so the whole room can sing.</p>
+      <div class="cta"><a href="#visit">Come to Dinner Church</a><a href="#album">Hear Love Drew Near</a></div>
+    </div>
+    <figure>
+      <img src="img/hero.jpg" alt="The band playing: one member on cajón, one singing into a handheld mic, one on acoustic guitar and vocals, beside a glass fire heater, with worship lyrics on a blue screen behind them" width="1800" height="1350">
+      <figcaption>What a Beautiful Name at the Christmas Party &amp; Worship, December 12, 2026</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Church that starts at the table</h2>
+      <p>Dinner Church (디너처치) is a gathering of Yeolin Church&rsquo;s English ministry: real faith, real food, a real table. It&rsquo;s a feasting community, a place to be welcomed, share a meal, make friends and feel God&rsquo;s love right there at the table.</p>
+    </div>
+    <ol>
+      <li><h3>Eat first</h3><p>A potluck. The church cooks the main dish; bring something to share if you can.</p></li>
+      <li><h3>Worship</h3><p>A few songs with the band, lyrics on the screen.</p></li>
+      <li><h3>A short message</h3><p>From the pastor or a guest speaker.</p></li>
+      <li><h3>Back to the table</h3><p>Seconds, dessert and conversation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="songs" style="padding-top:0">
+  <div class="wrap">
+    <h2>Songs from the Christmas gathering</h2>
+    <div class="songs">
+      <article class="slide s1">
+        <small>Worship</small>
+        <h3>What a Beautiful Name</h3>
+        <p class="by">Hillsong Worship · Ben Fielding and Brooke Ligertwood, 2016</p>
+        <svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V62C30 40 52 30 78 48S120 20 150 34 196 64 230 40 278 8 312 30 362 58 400 36V110Z" fill="var(--ridge)"/><path d="M0 110V86C40 70 70 66 104 78S170 60 214 74 290 90 330 72 380 64 400 70V110Z" fill="var(--deep)"/></svg>
+      </article>
+      <article class="slide s2">
+        <i></i><i></i>
+        <small>Christmas song</small>
+        <h3>We Are the Reason</h3>
+        <p class="by">David Meece, 1980</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Meet the band</h2>
+      <p>No stage and no drum kit: one guitar, one cajón, two microphones and a music stand between us.</p>
+    </div>
+    <div class="members">
+      <figure><img src="img/guitar.jpg" alt="Kevin Lee, in glasses and a black hoodie, singing and playing acoustic guitar" width="480" height="610"><figcaption><h3>Guitar and lead vocal</h3><span>Kevin Lee</span><a href="#album">Sings on Love Drew Near</a></figcaption></figure>
+      <figure><img src="img/vocals.jpg" alt="Zaneta Kim, in a pink striped sweater, singing into a handheld microphone" width="480" height="611" style="object-position:30% 50%"><figcaption><h3>Vocals</h3><span>Zaneta Kim</span><a href="#album">Sings on Love Drew Near</a></figcaption></figure>
+      <figure><img src="img/cajon.jpg" alt="Jim Lee, in glasses and a navy fleece, playing a cajón" width="480" height="611"><figcaption><h3>Percussion</h3><span>Jim Lee</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="album">
+  <div class="wrap album">
+    <div>
+      <h2>Love Drew Near</h2>
+      <p>Kevin Lee and Zaneta Kim from the Dinner Church worship team sing on <em>Love Drew Near</em>, a new album that&rsquo;s out now.</p>
+      <p class="label">Selected tracks featuring our singers</p>
+      <ul class="tracks">
+        <li><b>Love Drew Near</b><span>Sungrae Kim, Kevin Lee, Zaneta Kim</span></li>
+        <li><b>Light Has Come</b><span>Kevin Lee on vocals</span></li>
+        <li><b>Who Is This Baby?</b><span>Kevin Lee on the chorus</span></li>
+      </ul>
+      <div class="cta"><a href="https://open.spotify.com/track/11tYZww3R3RJbFCpcgEM4h">Listen on Spotify</a></div>
+    </div>
+    <aside class="prices" aria-label="Songbook and cards">
+      <div><strong>$10</strong><span>Songbook, with musician profiles</span></div>
+      <div><strong>$5</strong><span>Cards</span></div>
+      <p>All proceeds go to a youth ministry.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="photos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Photos</h2>
+      <div><button id="prev" type="button" aria-label="Previous photo">Previous</button><button id="next" type="button" aria-label="Next photo">Next</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" role="region" aria-label="Photo gallery, use the arrow keys to move"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band blue" id="visit">
+  <div class="wrap">
+    <h2>Come to the table</h2>
+    <dl>
+      <div><dt>When</dt><dd>Usually a Saturday at 4:00 PM. The Christmas Party &amp; Worship on December 12 was the last of 2026. Next date to be announced.</dd></div>
+      <div><dt>Where</dt><dd>Yeolin Church (열린교회)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=451+Moraga+Way%2C+Orinda%2C+CA+94563">451 Moraga Way, Orinda, CA 94563</a></dd></div>
+      <div><dt>What to bring</dt><dd>Something to share if you can: a side dish, fruit or dessert. The church makes the main dish.</dd></div>
+      <div><dt>Who&rsquo;s welcome</dt><dd>Everyone, whether it&rsquo;s your first time or you&rsquo;ve come all year. Bring family and friends; childcare has been provided at gatherings.</dd></div>
+    </dl>
+    <div class="foot">
+      <div><b>Dinner Church Band</b><p>Yeolin Church English ministry, Orinda</p></div>
+      <div class="cta" style="margin:0"><a href="#top">Back to top</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const photos = [
+    ['3040', 'The bridge of What a Beautiful Name', 'Kevin, Zaneta and Jim playing beside the fire, lyrics on the blue screen behind them', 1400, 1050],
+    ['3041', 'Kevin, Zaneta and Jim', 'Zaneta singing into a handheld mic between Jim on cajón and Kevin on guitar', 1400, 1050],
+    ['3043', 'From our seats by the fire', 'Low view of the band playing beside the glass fire heater', 1400, 1050],
+    ['3045', 'The chorus', 'The band playing with the chorus lyrics on the screen', 1400, 1050],
+    ['3046', 'The message', 'Speaker at a music stand beside the fire heater', 1400, 1050],
+    ['3051', 'Dinner Church', 'Speaker standing beside the screen reading Dinner Church', 1050, 1400]
+  ];
+  const track = document.getElementById('track');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  track.innerHTML = photos.map(([f, cap, alt, w, h]) =>
+    `<figure><img src="img/${f}.jpg" alt="${alt}" width="${w}" height="${h}" loading="lazy"${h > w ? ' style="object-position:50% 35%"' : ''}><figcaption>${cap}</figcaption></figure>`
+  ).join('');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const current = () => {
+    const l = track.scrollLeft;
+    let best = 0, d = Infinity;
+    [...track.children].forEach((el, i) => {
+      const dd = Math.abs(el.offsetLeft - track.offsetLeft - l);
+      if (dd < d) { d = dd; best = i; }
+    });
+    return best;
+  };
+  let target = null, timer = 0;
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    prev.setAttribute('aria-disabled', track.scrollLeft <= 2);
+    next.setAttribute('aria-disabled', track.scrollLeft >= max - 2);
+  };
+  const go = dir => {
+    if ((dir < 0 ? prev : next).getAttribute('aria-disabled') === 'true' && target === null) return;
+    const n = track.children.length;
+    target = Math.max(0, Math.min(n - 1, (target ?? current()) + dir));
+    const t = track.children[target];
+    track.scrollTo({ left: t.offsetLeft - track.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+    clearTimeout(timer);
+    timer = setTimeout(() => { target = null; }, 700);
+  };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  const ro = new ResizeObserver(sync);
+  ro.observe(track);
+  sync();
+}
+</script>
+</body>
+</html>
